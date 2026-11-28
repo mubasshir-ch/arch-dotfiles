@@ -36,20 +36,20 @@ while true; do
     if [ "$mode" = "unload" ]; then
         prompt="Select session to unload (save & pause)"
         for s in "${loaded_sessions[@]}"; do
-            [ -n "$s" ] && entries+=("⏸️  Unload: ${s}   [loaded]")
+            [ -n "$s" ] && entries+=("⏸️  Unload: ${s}")
         done
         entries+=("$BACK_ACTION")
     else
         if [ "$mode" = "all" ] || [ "$mode" = "loaded" ]; then
             for s in "${loaded_sessions[@]}"; do
-                [ -n "$s" ] && entries+=("🟢  ${s}   [loaded]")
+                [ -n "$s" ] && entries+=("🟢  ${s}")
             done
         fi
 
         if [ "$mode" = "all" ] || [ "$mode" = "unloaded" ]; then
             for s in "${saved_sessions[@]}"; do
                 if [ -n "$s" ] && [ -z "${is_loaded[$s]:-}" ]; then
-                    entries+=("💤  ${s}   [unloaded]")
+                    entries+=("💤  ${s}")
                 fi
             done
         fi
@@ -97,18 +97,15 @@ while true; do
     if [ "$mode" = "unload" ]; then
         session="$selection"
         session="${session#⏸️  Unload: }"
-        session="${session%   \[loaded\]}"
         [ -n "$session" ] && "$HELPER" unload-session "$session"
         mode="all"
         continue
     fi
 
-    # Strip leading status icon + spaces and trailing [loaded]/[unloaded] badge
+    # Strip leading status icon + spaces
     session="$selection"
     session="${session#🟢  }"
     session="${session#💤  }"
-    session="${session%   \[loaded\]}"
-    session="${session%   \[unloaded\]}"
 
     [ -z "$session" ] && exit 0
 
