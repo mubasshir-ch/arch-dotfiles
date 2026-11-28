@@ -130,9 +130,6 @@ export PATH=/home/mub/.opencode/bin:$PATH
 #Java
 export JAVA_HOME=/usr/lib/jvm/java-17-openjdk
 
-#Flutter
-export PATH="$PATH:$HOME/.development/flutter/bin"
-
 #Android
 export ANDROID_HOME=$HOME/.development/android-sdk
 export PATH=$PATH:$ANDROID_HOME/cmdline-tools/latest/bin
