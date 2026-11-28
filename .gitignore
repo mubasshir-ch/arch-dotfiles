@@ -8,3 +8,4 @@
 .config/hypr/hyprlock-device.conf
 .config/hypr/env_var_device.lua
 .config/waybar/libwaybar_hyprlua.so
+.config/Thunar/accels.scm
